@@ -1,0 +1,156 @@
+# 公共配置文件
+# @author <a href="https://github.com/liyupi">程序员鱼皮</a>
+# @from <a href="https://yupi.icu">编程导航知识星球</a>
+spring:
+  application:
+    name: springboot-init
+  # 默认 dev 环境
+  profiles:
+    active: dev
+  # 支持 swagger3
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  # session 配置
+  session:
+    # todo 取消注释开启分布式 session（须先配置 Redis）
+    store-type: redis
+    # 30 天过期 (单位：秒)
+    timeout: 2592000
+  # 数据库配置
+  # todo 需替换配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/chefs_way2?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8
+    username: root
+    password: 123456
+  # Redis 配置
+  # todo 需替换配置，然后取消注释
+  redis:
+    database: 1
+    host: localhost
+    port: 6379
+    timeout: 5000
+    # password: 123456  # 如果Redis没有设置密码，注释掉这行
+  # Spring Mail 配置
+  # todo 需替换为你的邮箱配置
+  mail:
+    host: smtp.qq.com  # QQ邮箱:smtp.qq.com, 163邮箱:smtp.163.com
+    port: 587  # 使用587端口搭配STARTTLS更稳定
+    username: your-email@example.com  # 替换为你的邮箱
+    password: your-email-password  # 替换为邮箱授权码(不是邮箱密码!)
+    protocol: smtp
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+  # Elasticsearch 配置
+  # todo 需替换配置，然后取消注释
+#  elasticsearch:
+#    uris: http://localhost:9200
+#    username: root
+#    password: 123456
+  # 文件上传
+  servlet:
+    multipart:
+      # 大小限制
+      max-file-size: 10MB
+  # Spring AI 阿里云 DashScope 配置
+  ai:
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:your-dashscope-api-key}
+      chat:
+        options:
+          model: qwen-plus
+      # Embedding 模型配置
+      embedding:
+        enabled: true
+        options:
+          model: text-embedding-v2
+# JWT认证配置（用于30天免登录）
+jwt:
+  # JWT密钥（生产环境请替换为更复杂的密钥）
+  secret: chefs-way-secret-key-for-jwt-token-generation
+  # JWT过期时间：30天 (单位：毫秒，2592000000毫秒 = 30天)
+  expiration: 2592000000
+# 日志配置
+logging:
+  level:
+    com.alibaba.cloud.ai: DEBUG
+server:
+  address: 0.0.0.0
+  port: 8101
+  servlet:
+    context-path: /api
+    # cookie 30 天过期 (单位：秒)
+    session:
+      cookie:
+        max-age: 2592000
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: false  # 关闭驼峰转下划线映射
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: isDelete # 全局逻辑删除的实体字段名
+      logic-delete-value: 1 # 逻辑已删除值（默认为 1）
+      logic-not-delete-value: 0 # 逻辑未删除值（默认为 0）
+      table-underline: false  # 表名不使用下划线命名
+# 对象存储
+# todo 需替换配置
+cos:
+  client:
+    host: https://your-bucket-name.cos.ap-shanghai.myqcloud.com
+    secretId: your-secret-id
+    secretKey: your-secret-key
+    region: ap-shanghai
+    bucket: your-bucket-name
+# 接口文档配置
+knife4j:
+  enable: true
+  openapi:
+    title: "接口文档"
+    version: 1.0
+    group:
+      default:
+        api-rule: package
+        api-rule-resources:
+          - com.yupi.springbootinit.controller
+# AI厨房助手配置
+ai:
+  kitchen:
+    cache-ttl: 3600       # 缓存1小时
+    timeout: 15000        # 15秒超时
+    rate-limit:
+      per-minute: 3
+      per-hour: 60
+  # AI模型配置（共享同一个DashScope API Key）
+  models:
+    assistant: qwen-turbo              # 通用对话助手模型
+    workflow: ft-202511151321-0366     # 烹饪流程优化微调模型
+
+# RAG 配置 (PGVector)
+rag:
+  enabled: true                        # 功能开关
+  vector-db:
+    url: jdbc:postgresql://localhost:5432/chefs_way_vectors
+    username: ${USER:your-username}              # macOS 默认使用当前用户名
+    password: ""                       # 本地 trust 认证无需密码
+  embedding:
+    model: text-embedding-v2           # DashScope embedding 模型
+    dimension: 1536                    # 向量维度
+  search:
+    top-k: 5                           # 默认返回前5个结果
+    min-score: 0.7                     # 最低相似度阈值
+
+# FastText ML 分类器配置
+fasttext:
+  model:
+    path: /Users/cxw/Codes/chefs_way2/ml-training/cooking_step_classifier.bin

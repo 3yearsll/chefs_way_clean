@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="generator.mapper.RecipeStepMapper">
+
+    <resultMap id="BaseResultMap" type="generator.domain.RecipeStep">
+            <id property="id" column="id" />
+            <result property="recipeId" column="recipeId" />
+            <result property="title" column="title" />
+            <result property="note" column="note" />
+            <result property="orderIndex" column="orderIndex" />
+            <result property="estMinutes" column="estMinutes" />
+            <result property="parallelizable" column="parallelizable" />
+            <result property="createTime" column="createTime" />
+            <result property="updateTime" column="updateTime" />
+            <result property="isDelete" column="isDelete" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,recipeId,title,note,orderIndex,estMinutes,
+        parallelizable,createTime,updateTime,isDelete
+    </sql>
+</mapper>

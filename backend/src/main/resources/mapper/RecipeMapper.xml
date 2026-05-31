@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yupi.springbootinit.mapper.RecipeMapper">
+
+    <resultMap id="BaseResultMap" type="com.yupi.springbootinit.model.entity.Recipe">
+            <id property="id" column="id" />
+            <result property="userId" column="userId" />
+            <result property="name" column="name" />
+            <result property="category" column="category" />
+            <result property="tags" column="tags" />
+             <result property="introduction" column="introduction" />
+
+            <result property="coverKey" column="coverKey" />
+            <result property="coverStatus" column="coverStatus" />
+            <result property="stepCount" column="stepCount" />
+            <result property="createTime" column="createTime" />
+            <result property="updateTime" column="updateTime" />
+            <result property="isDelete" column="isDelete" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,userId,name,category,tags,introduction,coverKey,coverStatus,
+        stepCount,createTime,updateTime,isDelete
+    </sql>
+</mapper>

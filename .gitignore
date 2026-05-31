@@ -1,0 +1,16 @@
+.DS_Store
+
+# FastText 模型文件 (太大，不适合 Git)
+*.bin
+*.ftz
+ml-training/*.bin
+ml-training/*.ftz
+
+# IDE
+.idea/
+*.iml
+
+# Python
+__pycache__/
+*.pyc
+venv/

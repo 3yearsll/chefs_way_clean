@@ -1,0 +1,6 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+### 1.每次需要运行命令行时,不需要运行,给我需要运行的指令即可,我会手动运行

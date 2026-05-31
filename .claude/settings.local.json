@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(./mvnw:*)",
+      "Bash(java:*)",
+      "Bash(find:*)",
+      "Bash(chmod:*)",
+      "WebFetch(domain:baomidou.com)",
+      "WebSearch",
+      "Read(//Users/cxw/.m2/repository/com/baomidou/mybatis-plus-extension/3.5.12/**)",
+      "Bash(jar tf:*)",
+      "Bash(/usr/libexec/java_home:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
